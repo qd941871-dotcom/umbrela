@@ -1,0 +1,9 @@
+@{ ViewBag.Title = "Hỏi đáp"; }
+<section class="wrap narrow section">
+    <h1>Hỏi đáp</h1>
+    <details><summary>Làm sao chọn trà theo vị?</summary><p>Vào <a href="@Url.Action("Taste")">Chọn theo gu</a> và chọn nhóm bạn thích. Trong thực đơn, bạn có thể tìm tiếp theo tên hoặc chọn Tất cả để đổi nhóm.</p></details>
+    @Html.Partial("_Questions")
+    <details><summary>Tôi có cần tài khoản để xem thực đơn?</summary><p>Bạn có thể xem và chọn món trước. Khi cần xác nhận đơn, hãy vào Đăng nhập rồi chọn Đăng ký nếu đây là lần đầu bạn ghé Mây Mơ.</p></details>
+    <details><summary>Tôi muốn bỏ một món trong giỏ thì làm thế nào?</summary><p>Mở giỏ và bấm Gỡ món ở đúng dòng cần bỏ. Các lựa chọn topping của cùng một loại trà được tách riêng.</p></details>
+    <a href="@Url.Action("Menu")" class="btn arrow">Xem thực đơn</a>
+</section>

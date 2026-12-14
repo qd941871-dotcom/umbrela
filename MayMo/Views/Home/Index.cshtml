@@ -1,0 +1,30 @@
+@{ ViewBag.Title = "Tiệm trà sữa"; }
+<section class="hero wrap">
+    <div>
+        <p class="label">Tiệm trà sữa Mây Mơ</p>
+        <h1>Một chút hoa,<br /><em>một chút mơ.</em></h1>
+        <p class="lead">Mây Mơ là tiệm trà sữa dành cho những ngày bạn thích hương nhài thoảng nhẹ, chút béo của sữa hay vị chua dịu của mơ.</p>
+        <a class="btn arrow" href="@Url.Action("About")">Về Mây Mơ</a>
+    </div>
+    <img src="@Url.Content("~/Content/images/bia.jpg")" fetchpriority="high" alt="Ly trà sữa trân châu cạnh nhành hồng đang nở" />
+</section>
+<section class="wrap intro">
+    <h2>Bạn thường chọn trà sữa <em>theo điều gì?</em></h2>
+    <p>Đôi khi chỉ cần nhớ một mùi hương, một chút béo hay một vị chua quen thuộc là đã tìm được ly mình thích.</p>
+    <a class="under arrow" href="@Url.Action("Taste")">Chọn theo gu</a>
+</section>
+<div class="wrap">@Html.Partial("_Tastes")</div>
+<section class="wrap story">
+    <img loading="lazy" src="@Url.Content("~/Content/images/pha-tra.jpg")" alt="Rót trà sữa tại quầy pha chế" />
+    <div>
+        <p class="label">Chuyện bên quầy</p>
+        <h2>Từ một ấm trà <em>thơm</em></h2>
+        <p>Hương nhài hợp với một lớp sữa mỏng. Trà đen vẫn giữ được vị đậm khi đi cùng pudding trứng. Ở Mây Mơ, mỗi vị trà có một cách kết đôi với sữa.</p>
+        <a href="@Url.Action("Menu")" class="btn arrow">Khám phá thực đơn</a>
+    </div>
+</section>
+<section class="wrap narrow section">
+    <h2>Bạn hỏi, Mây Mơ trả lời</h2>
+    @Html.Partial("_Questions")
+    <a class="under arrow" href="@Url.Action("Faq")">Xem thêm câu hỏi</a>
+</section>

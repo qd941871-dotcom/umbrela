@@ -1,0 +1,8 @@
+@{ ViewBag.Title = "Chọn theo gu"; }
+<section class="wrap section">
+    <div class="intro"><p class="label">Chọn theo gu</p>
+    <h1>Hôm nay bạn thích <em>vị gì?</em></h1>
+    <p>Mê hương thơm còn vương sau một ngụm trà, thích vị sữa bùi hay cần chút trái cây cho tỉnh táo? Chọn một gu để xem sáu gợi ý.</p></div>
+    @Html.Partial("_Tastes")
+    <p class="center"><a class="under arrow" href="@Url.Action("Menu")">Xem tất cả đồ uống</a></p>
+</section>

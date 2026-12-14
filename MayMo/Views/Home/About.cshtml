@@ -1,0 +1,15 @@
+@{ ViewBag.Title = "Về chúng tôi"; }
+<section class="wrap story">
+    <img src="@Url.Content("~/Content/images/vuon.jpg")" alt="Thưởng thức trà sữa bên vườn hoa" />
+    <div><p class="label">Về Mây Mơ</p>
+    <h1>Một khoảng nghỉ <em>giữa ngày.</em></h1>
+    <p>“Hôm nay uống gì?” Có người trả lời ngay là trà sữa nhài. Có người chỉ nhớ muốn một ly thơm dịu, có gì đó giòn giòn ở cuối ống hút.</p>
+    <p>Vì thế, Mây Mơ sắp thực đơn theo cảm giác bạn muốn tìm. Bạn có thể bắt đầu từ hương hoa, vị sữa hoặc chút chua nhẹ của trái cây.</p>
+    <a class="under arrow" href="@Url.Action("Taste")">Tìm vị của bạn</a></div>
+</section>
+<section class="wrap story reverse">
+    <img loading="lazy" src="@Url.Content("~/Content/images/am-tra.jpg")" alt="Dòng trà từ ấm rót vào ly" />
+    <div><h2>Trà, sữa và <em>mơ</em></h2>
+    <p>Thử so hai ly cùng vị mơ. Trong trà mơ, vị chua đến trước, sau đó là chút ngọt. Với trà sữa mơ, lớp sữa làm vị quả mềm hơn. Chỉ thay một thành phần, bạn đã có một lựa chọn khác cho ngày mai.</p>
+    <a class="btn arrow" href="@Url.Action("Menu",new {taste=3})">Xem nhóm Chua nhẹ</a></div>
+</section>

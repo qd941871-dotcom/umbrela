@@ -1,0 +1,38 @@
+@model MenuPage
+@{ ViewBag.Title = "Thực đơn"; }
+<section class="wrap menu" id="menu">
+    <div class="menu-title">
+        <h1>Thực đơn <em>Mây Mơ</em></h1>
+        <a href="@Url.Action("Index","Cart")" class="under">Xem giỏ hàng</a>
+    </div>
+    <div class="tools">
+        <div class="filters" aria-label="Lọc theo gu">
+            <a aria-current="@(!Model.TasteId.HasValue ? "true" : "false")" class="@(!Model.TasteId.HasValue ? "chosen" : "")" href="@Url.Action("Menu",new { q=Model.Query })">Tất cả</a>
+            @foreach (var taste in Model.Tastes) {
+                <a aria-current="@(taste.Id==Model.TasteId ? "true" : "false")" class="@(taste.Id==Model.TasteId ? "chosen" : "")" href="@Url.Action("Menu",new { taste=taste.Id, q=Model.Query })">@taste.Name</a>
+            }
+        </div>
+        <form role="search" method="get" action="@Url.Action("Menu")">
+            @if (Model.TasteId.HasValue) { <input type="hidden" name="taste" value="@Model.TasteId" /> }
+            <input type="search" name="q" value="@Model.Query" placeholder="Tìm tên món" aria-label="Tìm theo tên món" maxlength="100" />
+            <button aria-label="Tìm kiếm"><span class="magnify"></span></button>
+        </form>
+    </div>
+    <div class="result" role="status">@Model.Drinks.Count món
+        @if (Model.TasteId.HasValue || !string.IsNullOrEmpty(Model.Query)) { <a class="under" href="@Url.Action("Menu")">Xóa lọc</a> }
+    </div>
+    @if (Model.Drinks.Count==0) {
+        <div class="intro"><h2>Chưa tìm thấy món phù hợp</h2><p>Thử tên ngắn hơn hoặc xem tất cả các nhóm vị.</p>
+        <a class="btn" href="@Url.Action("Menu")">Xem tất cả</a></div>
+    }
+    <div class="grid">
+        @foreach (var drink in Model.Drinks) {
+            <a class="product" href="@Url.Action("Details",new {id=drink.Id})">
+                <div class="shot"><img loading="lazy" src="@Url.Content("~/Content/images/"+drink.Photo)" alt="@drink.Name" /></div>
+                <div class="product-head"><h2>@drink.Name</h2><strong>@Display.Money(drink.Price)</strong></div>
+                <p>@drink.Description</p>
+                <span class="arrow">Xem chi tiết</span>
+            </a>
+        }
+    </div>
+</section>

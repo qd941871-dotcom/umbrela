@@ -1,0 +1,13 @@
+@{
+    var tastes = new[] { "Hương hoa", "Béo dịu", "Chua nhẹ" };
+    var notes = new[] { "Nhài, hoa mộc và sen", "Vani, dừa non và hạnh nhân", "Mơ, đào và dâu" };
+    var images = new[] { "hoa", "sua", "qua" };
+}
+<div class="tastes">
+    @for (int i = 0; i < tastes.Length; i++) {
+        <a href="@Url.Action("Menu", "Home", new { taste = i+1 })">
+            <img loading="lazy" src="@Url.Content("~/Content/images/" + images[i] + ".jpg")" alt="" />
+            <div><h3 class="arrow">@tastes[i]</h3><span>@notes[i]</span></div>
+        </a>
+    }
+</div>
